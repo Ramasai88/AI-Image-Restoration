@@ -51,6 +51,7 @@ AI-Photo-Restoration/
 │   ├── real_denoising.pth
 │   └── RealESRGAN_x4plus.pth
 ├── outputs/                    # Saved restored photographs (non-overwriting)
+├── Images/                     # Sample comparisons & evaluation chart for README
 ├── assets/                     # Static visual assets
 ├── experiments/
 │   └── results/                # Research outputs and logs
@@ -174,6 +175,32 @@ pytest -v
 | --- | --- | --- |
 | Average Inference Time | 282.47 ms | 551.69 ms |
 | Peak GPU Memory | 898.07 MB | 746.13 MB |
+
+### Model Performance Evaluation Chart
+
+![Model Performance Evaluation — PSNR and SSIM Comparison](Images/Metrics.jpg)
+
+### Visual Restoration Examples (Original vs. Restored)
+
+> **Note on Visual Examples:** These comparisons illustrate how the pretrained checkpoints behave on degraded test images, including both strengths (noise suppression and 4× super-resolution sharpening) and boundaries (no dedicated physical tear/scratch inpainting).
+
+#### 1. Synthetic Speckle Noise Suppression (Landscape)
+
+![Speckle Noise Restoration Comparison](Images/image%20%281%29.webp)
+
+*Side-by-side comparison showing speckle noise reduction and smooth surface reconstruction across sky, mountains, and water reflections.*
+
+#### 2. Heavy Degradation & 4× Super-Resolution (290 × 290 → 1160 × 1160)
+
+![Noisy Castle 4x Restoration Comparison](Images/image%20%282%29.webp)
+
+*Side-by-side comparison (`290 × 290` input → `1160 × 1160` output) showing structural sharpening on severely noisy foliage and architecture, while some extreme impulse dots persist.*
+
+#### 3. Vintage Monochrome Portrait Enhancement (240 × 240 → 960 × 960)
+
+![Vintage Portrait 4x Restoration Comparison](Images/image%20%283%29.webp)
+
+*Side-by-side comparison (`240 × 240` input → `960 × 960` output) demonstrating sharper facial features and cleaner tonal transitions; existing physical crease/tear lines remain visible, reflecting that neither checkpoint performs dedicated scratch inpainting.*
 
 ## Limitations
 
