@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Model checkpoints (large binary files; place manually in checkpoints/)
+checkpoints/*.pth
+checkpoints/*.pt
+checkpoints/*.safetensors
+
+# Generated outputs and temporary files
+outputs/*
+!outputs/.gitkeep
+tmp/
+temp/
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

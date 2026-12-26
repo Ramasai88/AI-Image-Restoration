@@ -1,0 +1,15 @@
+# Core deep-learning and computer vision dependencies
+# Lower-bounded to preserve existing compatible NumPy/PyTorch environments.
+# Restormer and RRDBNet architectures are implemented directly in PyTorch
+# to avoid basicsr/einops/numpy version conflicts on Windows.
+torch>=2.1.0
+numpy>=1.24.0
+opencv-python>=4.8.0
+pillow>=10.0.0
+scipy>=1.10.0
+
+# Web interface
+gradio>=4.20.0
+
+# Testing
+pytest>=7.4.0
